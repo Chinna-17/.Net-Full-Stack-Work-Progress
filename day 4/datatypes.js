@@ -2,7 +2,7 @@ let a = 12.5;
 let b = false;
 let c = "FullStack";
 let d = null;
-let e = 9876543212345678901234 n;
+let e = 9876543212345678901234;
 let f;
 
 console.log(a, typeof a);
