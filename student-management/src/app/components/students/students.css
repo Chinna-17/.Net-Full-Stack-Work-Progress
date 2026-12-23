@@ -1,0 +1,30 @@
+.title {
+    text-align: center;
+    color: #1e3a8a;
+}
+
+.students-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.filter-buttons {
+    text-align: center;
+    margin: 20px;
+}
+
+.filter-buttons a {
+    display: inline-block;
+    background-color: #1e3a8a;
+    color: white;
+    padding: 10px 20px;
+    margin: 8px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+.filter-buttons a:hover {
+    background-color: #2563eb;
+}

@@ -1,0 +1,36 @@
+<p>students works!</p>
+
+<h2 class="title">Our Students</h2>
+
+<div class="filter-buttons">
+
+    <a routerLink="/students" [queryParams]="{department: 'CSE'}">
+     CSE
+  </a>
+
+    <a routerLink="/students" [queryParams]="{department: 'ECE'}">
+     ECE
+  </a>
+
+    <a routerLink="/students" [queryParams]="{department: 'IT'}">
+     IT
+  </a>
+
+    <a routerLink="/students">
+     All Students
+  </a>
+
+</div>
+
+<div class="students-container">
+
+    @for (student of filteredStudents; track student.id) {
+
+    <app-student-card [student]="student">
+    </app-student-card>
+
+    } @if (filteredStudents.length === 0) {
+    <h3>No students found!</h3>
+    }
+
+</div>

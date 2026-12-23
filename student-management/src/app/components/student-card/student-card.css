@@ -1,0 +1,28 @@
+.student-card {
+    width: 230px;
+    padding: 20px;
+    margin: 15px;
+    text-align: center;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #ccc;
+}
+
+.student-card img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+}
+
+.student-card h3 {
+    color: #1e3a8a;
+}
+
+.student-card a {
+    display: inline-block;
+    background-color: #1e3a8a;
+    color: white;
+    padding: 8px 15px;
+    text-decoration: none;
+    border-radius: 5px;
+}
