@@ -1,0 +1,70 @@
+<article class="series-card">
+  <a [routerLink]="['/series', show.id]" class="card-link" [attr.aria-label]="'View details for ' + show.name">
+    <div class="poster-wrapper">
+      @if (posterUrl) {
+        <img
+          [src]="posterUrl"
+          [alt]="show.name + ' poster'"
+          class="poster-img"
+          loading="lazy"
+          (error)="onImageError()"
+        />
+      } @else {
+        <div class="poster-fallback" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <path d="M10 9l5 3-5 3V9z" fill="currentColor" stroke="none" />
+          </svg>
+          <span>No Poster</span>
+        </div>
+      }
+
+      <div class="poster-overlay" aria-hidden="true"></div>
+
+      @if (show.rating.average !== null) {
+        <span class="rating-pill" [attr.aria-label]="'Rated ' + show.rating.average + ' out of 10'">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+          </svg>
+          {{ show.rating.average.toFixed(1) }}
+        </span>
+      }
+    </div>
+
+    <div class="card-body">
+      <h3 class="card-title">{{ show.name }}</h3>
+      <div class="card-meta">
+        <span>{{ premieredYear }}</span>
+        @if (show.network?.name || show.webChannel?.name) {
+          <span class="dot" aria-hidden="true">&bull;</span>
+          <span class="network-name">{{ show.network?.name || show.webChannel?.name }}</span>
+        }
+      </div>
+
+      @if (show.genres.length > 0) {
+        <ul class="genre-list" aria-label="Genres">
+          @for (genre of show.genres.slice(0, 2); track genre) {
+            <li class="genre-pill">{{ genre }}</li>
+          }
+        </ul>
+      }
+    </div>
+  </a>
+
+  <button
+    type="button"
+    class="favorite-btn"
+    [class.is-favorite]="favoritesService.isFavorite(show.id)"
+    [attr.aria-pressed]="favoritesService.isFavorite(show.id)"
+    [attr.aria-label]="
+      favoritesService.isFavorite(show.id)
+        ? 'Remove ' + show.name + ' from favorites'
+        : 'Add ' + show.name + ' to favorites'
+    "
+    (click)="onToggleFavorite($event)"
+  >
+    <svg viewBox="0 0 24 24" [attr.fill]="favoritesService.isFavorite(show.id) ? 'currentColor' : 'none'" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+    </svg>
+  </button>
+</article>

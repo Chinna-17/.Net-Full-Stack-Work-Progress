@@ -1,0 +1,92 @@
+<header class="site-header">
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+  <div class="container header-inner">
+    <a routerLink="/" class="brand" (click)="closeMenu()">
+      <span class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="7" width="20" height="14" rx="3" />
+          <path d="M17 2l-5 5-5-5" />
+          <polygon points="10 11 15 14 10 17 10 11" fill="currentColor" stroke="none" />
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">TV<span class="accent-gradient">Explorer</span></span>
+      </span>
+    </a>
+
+    <button
+      type="button"
+      class="menu-toggle"
+      [attr.aria-expanded]="mobileMenuOpen()"
+      aria-controls="primary-navigation"
+      aria-label="Toggle navigation menu"
+      (click)="toggleMenu()"
+    >
+      @if (mobileMenuOpen()) {
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      } @else {
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      }
+    </button>
+
+    <nav
+      id="primary-navigation"
+      class="primary-nav"
+      [class.is-open]="mobileMenuOpen()"
+      aria-label="Primary"
+    >
+      <ul class="nav-list">
+        <li>
+          <a
+            routerLink="/"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            class="nav-link"
+            (click)="closeMenu()"
+          >
+            Home
+          </a>
+        </li>
+        <li>
+          <a
+            routerLink="/explore"
+            routerLinkActive="active"
+            class="nav-link"
+            (click)="closeMenu()"
+          >
+            Explore
+          </a>
+        </li>
+        <li>
+          <a
+            routerLink="/favorites"
+            routerLinkActive="active"
+            class="nav-link nav-link-favorites"
+            (click)="closeMenu()"
+          >
+            <span>Favorites</span>
+            @if (favoritesService.count() > 0) {
+              <span class="badge" aria-label="{{ favoritesService.count() }} saved favorites">
+                {{ favoritesService.count() }}
+              </span>
+            }
+          </a>
+        </li>
+        <li>
+          <a
+            routerLink="/about"
+            routerLinkActive="active"
+            class="nav-link"
+            (click)="closeMenu()"
+          >
+            About
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>

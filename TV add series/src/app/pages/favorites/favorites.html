@@ -1,0 +1,46 @@
+<section class="container favorites-page">
+  <header class="favorites-header">
+    <div>
+      <h1 class="page-title">Your Favorites</h1>
+      <p class="page-subtitle">
+        Saved locally in your browser so your watchlist stays ready whenever you return.
+      </p>
+    </div>
+
+    @if (favoritesService.count() > 0) {
+      <button type="button" class="btn-secondary clear-all-btn" (click)="clearAll()">
+        Clear All ({{ favoritesService.count() }})
+      </button>
+    }
+  </header>
+
+  @if (favoritesService.count() === 0) {
+    <div class="empty-favorites">
+      <div class="empty-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+        </svg>
+      </div>
+      <h2>No favorite series yet</h2>
+      <p>
+        Browse the catalog or search for your favorite shows, then click the heart icon to save them here.
+      </p>
+      <a routerLink="/explore" class="btn-primary">Discover TV Series</a>
+    </div>
+  } @else {
+    <div class="series-grid">
+      @for (show of favoritesService.favorites(); track show.id) {
+        <div class="favorite-item">
+          <app-series-card [show]="show" />
+          <button
+            type="button"
+            class="remove-favorite-btn"
+            (click)="removeFavorite(show.id)"
+          >
+            Remove from Favorites
+          </button>
+        </div>
+      }
+    </div>
+  }
+</section>

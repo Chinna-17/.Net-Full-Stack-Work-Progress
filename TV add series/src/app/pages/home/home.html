@@ -1,0 +1,116 @@
+<div class="home-page">
+  @if (loading()) {
+    <section class="hero-skeleton container" aria-label="Loading featured series">
+      <div class="skeleton-box hero-skel-card"></div>
+    </section>
+  } @else if (error()) {
+    <section class="container status-panel error-panel" role="alert">
+      <h2>Unable to load featured series</h2>
+      <p>{{ error() }}</p>
+      <button type="button" class="btn-primary" (click)="loadHomeData()">Try Again</button>
+    </section>
+  } @else {
+    @if (heroShow(); as hero) {
+      <section class="hero-section" aria-label="Featured TV series">
+        <div
+          class="hero-backdrop"
+          [style.background-image]="hero.image?.original ? 'url(' + hero.image?.original + ')' : 'none'"
+          aria-hidden="true"
+        ></div>
+        <div class="hero-gradient" aria-hidden="true"></div>
+
+        <div class="container hero-content">
+          <div class="hero-text">
+            <span class="hero-eyebrow">Featured Series</span>
+            <h1 class="hero-title">{{ hero.name }}</h1>
+
+            <div class="hero-meta">
+              @if (hero.rating.average !== null) {
+                <span class="meta-rating">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                  </svg>
+                  {{ hero.rating.average.toFixed(1) }} / 10
+                </span>
+              }
+              @if (hero.premiered) {
+                <span>{{ hero.premiered.slice(0, 4) }}</span>
+              }
+              @if (hero.genres.length > 0) {
+                <span>{{ hero.genres.slice(0, 3).join(' • ') }}</span>
+              }
+            </div>
+
+            <p class="hero-description">{{ getSummary(hero.summary) }}</p>
+
+            <div class="hero-actions">
+              <a [routerLink]="['/series', hero.id]" class="btn-primary">
+                View Series Details
+              </a>
+              <button
+                type="button"
+                class="btn-secondary"
+                [class.is-favorite]="favoritesService.isFavorite(hero.id)"
+                (click)="toggleHeroFavorite(hero)"
+              >
+                {{ favoritesService.isFavorite(hero.id) ? 'Saved in Favorites' : 'Add to Favorites' }}
+              </button>
+            </div>
+
+            <div class="hero-search">
+              <app-search-bar
+                [query]="searchQuery()"
+                (queryChange)="searchQuery.set($event)"
+                (searchSubmit)="onSearchSubmit($event)"
+                placeholder="Search any TV series on TVmaze..."
+                buttonLabel="Explore"
+              />
+            </div>
+          </div>
+
+          @if (hero.image?.original || hero.image?.medium) {
+            <div class="hero-poster-card">
+              <img
+                [src]="hero.image?.original || hero.image?.medium"
+                [alt]="hero.name + ' poster'"
+                class="hero-poster"
+              />
+            </div>
+          }
+        </div>
+      </section>
+    }
+
+    <section class="container catalog-section" aria-labelledby="popular-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="popular-heading" class="section-title">Popular TV Shows</h2>
+          <p class="section-subtitle">Highest-rated series trending on TVmaze</p>
+        </div>
+        <a routerLink="/explore" class="section-link">Explore all &rarr;</a>
+      </div>
+
+      <div class="series-grid">
+        @for (show of popularShows(); track show.id) {
+          <app-series-card [show]="show" />
+        }
+      </div>
+    </section>
+
+    <section class="container catalog-section" aria-labelledby="recommended-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="recommended-heading" class="section-title">Recommended Series</h2>
+          <p class="section-subtitle">Critically acclaimed picks curated for your watchlist</p>
+        </div>
+        <a routerLink="/explore" class="section-link">Browse catalog &rarr;</a>
+      </div>
+
+      <div class="series-grid">
+        @for (show of recommendedShows(); track show.id) {
+          <app-series-card [show]="show" />
+        }
+      </div>
+    </section>
+  }
+</div>

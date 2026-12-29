@@ -1,0 +1,133 @@
+<section class="details-page container">
+  <div class="back-row">
+    <a routerLink="/explore" class="back-link">&larr; Back to Explore</a>
+  </div>
+
+  @if (loading()) {
+    <div class="loading-state" role="status" aria-label="Loading series details">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Loading series details...</p>
+    </div>
+  } @else if (error()) {
+    <div class="status-panel error-panel" role="alert">
+      <h2>Series not available</h2>
+      <p>{{ error() }}</p>
+      <a routerLink="/explore" class="btn-primary">Return to Explore</a>
+    </div>
+  } @else if (show(); as series) {
+    <div class="details-layout">
+      <div class="poster-column">
+        <div class="poster-frame">
+          @if (!imageFailed() && (series.image?.original || series.image?.medium)) {
+            <img
+              [src]="series.image?.original || series.image?.medium"
+              [alt]="series.name + ' poster'"
+              class="details-poster"
+              (error)="onImageError()"
+            />
+          } @else {
+            <div class="poster-fallback" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="M10 9l5 3-5 3V9z" fill="currentColor" stroke="none" />
+              </svg>
+              <span>No Poster Available</span>
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="info-column">
+        <div class="title-header">
+          <h1 class="series-title">{{ series.name }}</h1>
+
+          @if (series.rating.average !== null) {
+            <div class="rating-box" [attr.aria-label]="'Average rating ' + series.rating.average + ' out of 10'">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+              </svg>
+              <span>{{ series.rating.average.toFixed(1) }}</span>
+              <span class="rating-max">/ 10</span>
+            </div>
+          }
+        </div>
+
+        @if (series.genres.length > 0) {
+          <ul class="genres-row" aria-label="Genres">
+            @for (genre of series.genres; track genre) {
+              <li class="genre-badge">{{ genre }}</li>
+            }
+          </ul>
+        }
+
+        <div class="action-row">
+          <button
+            type="button"
+            class="btn-primary"
+            [class.is-saved]="favoritesService.isFavorite(series.id)"
+            [attr.aria-pressed]="favoritesService.isFavorite(series.id)"
+            (click)="toggleFavorite(series)"
+          >
+            {{ favoritesService.isFavorite(series.id) ? 'Remove from Favorites' : 'Add to Favorites' }}
+          </button>
+
+          @if (series.officialSite) {
+            <a
+              [href]="series.officialSite"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-secondary"
+            >
+              Official Website &nearr;
+            </a>
+          }
+        </div>
+
+        <div class="synopsis-block">
+          <h2 class="block-heading">Synopsis</h2>
+          <p class="synopsis-text">{{ getSummary(series.summary) }}</p>
+        </div>
+
+        <div class="specs-grid">
+          <div class="spec-card">
+            <span class="spec-label">Language</span>
+            <span class="spec-value">{{ series.language || 'Not specified' }}</span>
+          </div>
+          <div class="spec-card">
+            <span class="spec-label">Premiered Date</span>
+            <span class="spec-value">{{ series.premiered || 'TBA' }}</span>
+          </div>
+          <div class="spec-card">
+            <span class="spec-label">Status</span>
+            <span class="spec-value status-pill" [class.is-running]="series.status === 'Running'">
+              {{ series.status || 'Unknown' }}
+            </span>
+          </div>
+          <div class="spec-card">
+            <span class="spec-label">Runtime</span>
+            <span class="spec-value">{{ getRuntime(series) }}</span>
+          </div>
+          <div class="spec-card">
+            <span class="spec-label">Network</span>
+            <span class="spec-value">{{ getNetwork(series) }}</span>
+          </div>
+          <div class="spec-card">
+            <span class="spec-label">Official Website</span>
+            @if (series.officialSite) {
+              <a
+                [href]="series.officialSite"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="spec-link"
+              >
+                Visit Official Site &nearr;
+              </a>
+            } @else {
+              <span class="spec-value">Not listed</span>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</section>

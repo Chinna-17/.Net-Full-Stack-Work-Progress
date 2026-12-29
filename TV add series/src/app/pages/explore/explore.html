@@ -1,0 +1,81 @@
+<section class="container explore-page">
+  <header class="explore-header">
+    <div>
+      <h1 class="page-title">Explore TV Series</h1>
+      <p class="page-subtitle">
+        Search the live TVmaze database or filter by genre to discover your next binge.
+      </p>
+    </div>
+
+    <div class="explore-search">
+      <app-search-bar
+        [query]="query()"
+        (queryChange)="onQueryChange($event)"
+        (searchSubmit)="onSearchSubmit($event)"
+        placeholder="Type a show name (e.g. Breaking, Dark, Severance)..."
+        [showSubmitButton]="false"
+      />
+    </div>
+
+    <div class="genre-bar" role="group" aria-label="Filter by genre">
+      @for (genre of availableGenres; track genre) {
+        <button
+          type="button"
+          class="genre-chip"
+          [class.is-active]="selectedGenre() === genre"
+          [attr.aria-pressed]="selectedGenre() === genre"
+          (click)="selectGenre(genre)"
+        >
+          {{ genre }}
+        </button>
+      }
+    </div>
+  </header>
+
+  <div class="results-status" aria-live="polite">
+    @if (!loading() && !error()) {
+      <p class="results-count">
+        @if (query().trim()) {
+          Showing {{ filteredShows().length }} result{{ filteredShows().length === 1 ? '' : 's' }} for
+          "<strong>{{ query().trim() }}</strong>"
+        } @else {
+          Showing {{ filteredShows().length }} series
+          @if (selectedGenre() !== 'All') {
+            in <strong>{{ selectedGenre() }}</strong>
+          }
+        }
+      </p>
+    }
+  </div>
+
+  @if (loading()) {
+    <div class="loading-state" role="status" aria-label="Loading TV series">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Fetching series from TVmaze...</p>
+    </div>
+  } @else if (error()) {
+    <div class="status-panel error-panel" role="alert">
+      <h2>Something went wrong</h2>
+      <p>{{ error() }}</p>
+      <button type="button" class="btn-primary" (click)="retry()">Retry Request</button>
+    </div>
+  } @else if (filteredShows().length === 0) {
+    <div class="status-panel empty-panel">
+      <h2>No matching series found</h2>
+      <p>Try a different search keyword or reset your genre filter.</p>
+      <button
+        type="button"
+        class="btn-secondary"
+        (click)="onQueryChange(''); selectGenre('All')"
+      >
+        Reset Filters
+      </button>
+    </div>
+  } @else {
+    <div class="series-grid">
+      @for (show of filteredShows(); track show.id) {
+        <app-series-card [show]="show" />
+      }
+    </div>
+  }
+</section>

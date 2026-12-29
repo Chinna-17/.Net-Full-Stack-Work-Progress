@@ -1,0 +1,29 @@
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a routerLink="/" class="footer-logo">TV<span class="accent-gradient">Explorer</span></a>
+      <p class="footer-tagline">
+        Discover acclaimed television series, explore genres, and curate your personal watchlist.
+      </p>
+    </div>
+
+    <nav aria-label="Footer" class="footer-nav">
+      <ul class="footer-links">
+        <li><a routerLink="/">Home</a></li>
+        <li><a routerLink="/explore">Explore</a></li>
+        <li><a routerLink="/favorites">Favorites</a></li>
+        <li><a routerLink="/about">About</a></li>
+      </ul>
+    </nav>
+
+    <div class="footer-meta">
+      <p>
+        Powered by
+        <a href="https://www.tvmaze.com/api" target="_blank" rel="noopener noreferrer">
+          TVmaze REST API
+        </a>
+      </p>
+      <p class="copyright">&copy; {{ currentYear }} TV Series Explorer. Built with Angular.</p>
+    </div>
+  </div>
+</footer>
