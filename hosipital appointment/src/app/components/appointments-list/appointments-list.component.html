@@ -1,0 +1,60 @@
+<section class="page-section">
+  <h2>Booked Appointments</h2>
+  <p class="page-subtitle">View and manage all appointments saved in your browser.</p>
+
+  <div class="alert alert-success" *ngIf="message">
+    {{ message }}
+  </div>
+
+  <div class="empty-state" *ngIf="appointments.length === 0">
+    <p>No appointments booked yet.</p>
+    <a routerLink="/appointment" class="btn btn-primary">Book an Appointment</a>
+  </div>
+
+  <div class="table-wrapper" *ngIf="appointments.length > 0">
+    <table>
+      <thead>
+        <tr>
+          <th>Appointment ID</th>
+          <th>Patient Name</th>
+          <th>Doctor Name</th>
+          <th>Appointment Date</th>
+          <th>Appointment Time</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let appointment of appointments">
+          <td>{{ appointment.id }}</td>
+          <td>{{ appointment.patientName }}</td>
+          <td>{{ appointment.doctorName }}</td>
+          <td>{{ appointment.appointmentDate }}</td>
+          <td>{{ appointment.appointmentTime }}</td>
+          <td>
+            <span
+              class="status-badge"
+              [class.status-booked]="appointment.status === 'Booked'"
+              [class.status-cancelled]="appointment.status === 'Cancelled'"
+            >
+              {{ appointment.status }}
+            </span>
+          </td>
+          <td>
+            <button
+              type="button"
+              class="btn btn-danger"
+              *ngIf="appointment.status === 'Booked'"
+              (click)="cancelAppointment(appointment.id)"
+            >
+              Cancel Appointment
+            </button>
+            <span class="cancelled-text" *ngIf="appointment.status === 'Cancelled'">
+              Cancelled
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

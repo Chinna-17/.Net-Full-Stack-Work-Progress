@@ -1,0 +1,71 @@
+.page-subtitle {
+  color: #555555;
+  margin-bottom: 18px;
+}
+
+.empty-state {
+  background-color: #f8fbff;
+  border: 1px solid #cce5ff;
+  border-radius: 6px;
+  padding: 28px;
+  text-align: center;
+}
+
+.empty-state p {
+  margin-bottom: 14px;
+  color: #555555;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  border: 1px solid #cce5ff;
+  border-radius: 6px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #ffffff;
+  min-width: 720px;
+}
+
+th,
+td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid #e3f0fb;
+  font-size: 0.95rem;
+}
+
+th {
+  background-color: #e3f2fd;
+  color: #1565c0;
+  font-weight: 600;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.status-booked {
+  background-color: #e3f2fd;
+  color: #1565c0;
+}
+
+.status-cancelled {
+  background-color: #ffebee;
+  color: #c62828;
+}
+
+.cancelled-text {
+  color: #777777;
+  font-size: 0.9rem;
+}

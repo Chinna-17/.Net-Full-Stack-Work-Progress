@@ -1,0 +1,59 @@
+.hero {
+  background-color: #f0f8ff;
+  border: 1px solid #cce5ff;
+  border-radius: 6px;
+  padding: 32px 24px;
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.hero h1 {
+  color: #1e88e5;
+  font-size: 2rem;
+  margin-bottom: 12px;
+}
+
+.welcome-text {
+  color: #444444;
+  max-width: 650px;
+  margin: 0 auto 20px;
+  line-height: 1.6;
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.services-section h2 {
+  color: #1e88e5;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background-color: #ffffff;
+  border: 1px solid #d9e8f5;
+  border-radius: 6px;
+  padding: 18px;
+}
+
+.card h3 {
+  color: #1976d2;
+  margin-bottom: 8px;
+  font-size: 1.1rem;
+}
+
+.card p {
+  color: #555555;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}

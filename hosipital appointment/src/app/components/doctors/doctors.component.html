@@ -1,0 +1,20 @@
+<section class="page-section">
+  <h2>Our Doctors</h2>
+  <p class="page-subtitle">Choose a specialist and book your appointment easily.</p>
+
+  <div class="doctors-grid">
+    <div class="doctor-card" *ngFor="let doctor of doctors">
+      <h3>{{ doctor.name }}</h3>
+      <p class="specialization">{{ doctor.specialization }}</p>
+      <p><strong>Available Days:</strong> {{ doctor.availableDays }}</p>
+      <p><strong>Consultation Fee:</strong> ₹{{ doctor.consultationFee }}</p>
+      <button
+        type="button"
+        class="btn btn-primary"
+        (click)="bookWithDoctor(doctor.name)"
+      >
+        Book Appointment
+      </button>
+    </div>
+  </div>
+</section>

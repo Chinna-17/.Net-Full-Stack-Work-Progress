@@ -1,0 +1,18 @@
+<section class="hero">
+  <h1>{{ hospitalName }}</h1>
+  <p class="welcome-text">{{ welcomeMessage }}</p>
+  <div class="hero-actions">
+    <a routerLink="/appointment" class="btn btn-primary">Book Appointment</a>
+    <a routerLink="/doctors" class="btn btn-outline">View Doctors</a>
+  </div>
+</section>
+
+<section class="services-section">
+  <h2>Our Hospital Services</h2>
+  <div class="card-grid">
+    <div class="card" *ngFor="let service of services">
+      <h3>{{ service.title }}</h3>
+      <p>{{ service.description }}</p>
+    </div>
+  </div>
+</section>

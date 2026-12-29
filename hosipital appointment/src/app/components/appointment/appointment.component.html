@@ -1,0 +1,187 @@
+<section class="page-section">
+  <h2>Book an Appointment</h2>
+  <p class="page-subtitle">Fill out the form below to schedule your visit at City Care Hospital.</p>
+
+  <div class="alert alert-success" *ngIf="successMessage">
+    <p><strong>{{ successMessage }}</strong></p>
+    <div class="confirmation-details" *ngIf="confirmedAppointment">
+      <p>Patient: {{ confirmedAppointment.patientName }} | Doctor: {{ confirmedAppointment.doctorName }}</p>
+      <p>Date: {{ confirmedAppointment.appointmentDate }} | Time: {{ confirmedAppointment.appointmentTime }}</p>
+      <p><a routerLink="/appointments">View all appointments</a></p>
+    </div>
+  </div>
+
+  <div class="alert alert-error" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <form class="appointment-form" #appointmentForm="ngForm" (ngSubmit)="onSubmit(appointmentForm)" novalidate>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="patientName">Patient Name *</label>
+        <input
+          type="text"
+          id="patientName"
+          name="patientName"
+          [(ngModel)]="patientName"
+          #nameField="ngModel"
+          required
+          placeholder="Enter full name"
+        />
+        <span class="field-error" *ngIf="nameField.invalid && nameField.touched">
+          Patient name is required.
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="age">Age *</label>
+        <input
+          type="number"
+          id="age"
+          name="age"
+          [(ngModel)]="age"
+          #ageField="ngModel"
+          required
+          min="1"
+          max="120"
+          placeholder="Enter age"
+        />
+        <span class="field-error" *ngIf="ageField.invalid && ageField.touched">
+          Enter a valid age (1 to 120).
+        </span>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="gender">Gender *</label>
+        <select
+          id="gender"
+          name="gender"
+          [(ngModel)]="gender"
+          #genderField="ngModel"
+          required
+        >
+          <option value="">-- Select Gender --</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Other">Other</option>
+        </select>
+        <span class="field-error" *ngIf="genderField.invalid && genderField.touched">
+          Please select a gender.
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="mobileNumber">Mobile Number *</label>
+        <input
+          type="tel"
+          id="mobileNumber"
+          name="mobileNumber"
+          [(ngModel)]="mobileNumber"
+          #mobileField="ngModel"
+          required
+          pattern="[0-9]{10}"
+          maxlength="10"
+          placeholder="10-digit mobile number"
+        />
+        <span class="field-error" *ngIf="mobileField.invalid && mobileField.touched">
+          Enter a valid 10-digit mobile number.
+        </span>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="email">Email *</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          [(ngModel)]="email"
+          #emailField="ngModel"
+          required
+          email
+          placeholder="example@email.com"
+        />
+        <span class="field-error" *ngIf="emailField.invalid && emailField.touched">
+          Enter a valid email address.
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="doctorName">Select Doctor *</label>
+        <select
+          id="doctorName"
+          name="doctorName"
+          [(ngModel)]="doctorName"
+          #doctorField="ngModel"
+          required
+        >
+          <option value="">-- Select Doctor --</option>
+          <option *ngFor="let doctor of doctors" [value]="doctor.name">
+            {{ doctor.name }} - {{ doctor.specialization }}
+          </option>
+        </select>
+        <span class="field-error" *ngIf="doctorField.invalid && doctorField.touched">
+          Please select a doctor.
+        </span>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="appointmentDate">Select Appointment Date *</label>
+        <input
+          type="date"
+          id="appointmentDate"
+          name="appointmentDate"
+          [(ngModel)]="appointmentDate"
+          #dateField="ngModel"
+          [min]="minDate"
+          required
+        />
+        <span class="field-error" *ngIf="dateField.invalid && dateField.touched">
+          Please select a valid date (today or later).
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="appointmentTime">Select Appointment Time *</label>
+        <select
+          id="appointmentTime"
+          name="appointmentTime"
+          [(ngModel)]="appointmentTime"
+          #timeField="ngModel"
+          required
+        >
+          <option value="">-- Select Time --</option>
+          <option *ngFor="let slot of timeSlots" [value]="slot">{{ slot }}</option>
+        </select>
+        <span class="field-error" *ngIf="timeField.invalid && timeField.touched">
+          Please select a time slot.
+        </span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="reason">Reason for Appointment *</label>
+      <textarea
+        id="reason"
+        name="reason"
+        rows="3"
+        [(ngModel)]="reason"
+        #reasonField="ngModel"
+        required
+        placeholder="Briefly describe your symptoms or reason for visit"
+      ></textarea>
+      <span class="field-error" *ngIf="reasonField.invalid && reasonField.touched">
+        Reason for appointment is required.
+      </span>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Submit Appointment</button>
+    </div>
+  </form>
+</section>

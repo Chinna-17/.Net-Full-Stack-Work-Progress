@@ -1,0 +1,28 @@
+<header class="navbar">
+  <div class="container nav-container">
+    <a routerLink="/" class="brand">{{ hospitalName }}</a>
+    <nav class="nav-links">
+      <a
+        routerLink="/"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        Home
+      </a>
+      <a routerLink="/doctors" routerLinkActive="active">Doctors</a>
+      <a routerLink="/appointment" routerLinkActive="active">Book Appointment</a>
+      <a routerLink="/appointments" routerLinkActive="active">View Appointments</a>
+      <a routerLink="/contact" routerLinkActive="active">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container main-content">
+  <router-outlet></router-outlet>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p>&copy; 2026 {{ hospitalName }}. All rights reserved.</p>
+  </div>
+</footer>
