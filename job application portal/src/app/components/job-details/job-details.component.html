@@ -1,0 +1,69 @@
+<div *ngIf="job; else notFound">
+  <a routerLink="/jobs" class="back-link">&larr; Back to Jobs</a>
+
+  <article class="card details-card">
+    <div class="details-header">
+      <div>
+        <h1>{{ job.title }}</h1>
+        <p class="company-name">{{ job.company }}</p>
+      </div>
+      <span
+        class="badge"
+        [ngClass]="job.type === 'Internship' ? 'badge-internship' : 'badge-fulltime'"
+      >
+        {{ job.type }}
+      </span>
+    </div>
+
+    <div class="details-meta">
+      <p><strong>Location:</strong> {{ job.location }}</p>
+      <p><strong>Salary:</strong> {{ job.salary }}</p>
+      <p><strong>Experience:</strong> {{ job.experience }}</p>
+      <p><strong>Posted Date:</strong> {{ job.postedDate }}</p>
+    </div>
+
+    <section class="details-section">
+      <h2>Job Overview</h2>
+      <p>{{ job.description }}</p>
+    </section>
+
+    <section class="details-section">
+      <h2>About {{ job.company }}</h2>
+      <p>{{ job.companyDetails }}</p>
+    </section>
+
+    <section class="details-section">
+      <h2>Required Skills</h2>
+      <div class="skills-list">
+        <span class="skill-tag" *ngFor="let skill of job.skills">{{ skill }}</span>
+      </div>
+    </section>
+
+    <section class="details-section">
+      <h2>Requirements</h2>
+      <ul>
+        <li *ngFor="let item of job.requirements">{{ item }}</li>
+      </ul>
+    </section>
+
+    <section class="details-section">
+      <h2>Responsibilities</h2>
+      <ul>
+        <li *ngFor="let item of job.responsibilities">{{ item }}</li>
+      </ul>
+    </section>
+
+    <div class="details-actions">
+      <a [routerLink]="['/apply', job.id]" class="btn btn-primary">Apply Now</a>
+      <a routerLink="/jobs" class="btn btn-secondary">Back to Jobs</a>
+    </div>
+  </article>
+</div>
+
+<ng-template #notFound>
+  <div class="card empty-state">
+    <h1>Job Not Found</h1>
+    <p>Sorry, the job you are looking for does not exist.</p>
+    <a routerLink="/jobs" class="btn btn-primary">Browse Available Jobs</a>
+  </div>
+</ng-template>

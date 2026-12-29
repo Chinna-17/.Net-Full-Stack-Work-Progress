@@ -1,0 +1,59 @@
+<section class="page-header">
+  <h1>My Applications</h1>
+  <p>View and manage all the job applications saved in your browser.</p>
+</section>
+
+<div class="applications-list" *ngIf="applications.length > 0; else noApplications">
+  <article class="card application-card" *ngFor="let app of applications">
+    <div class="application-header">
+      <div>
+        <h2>{{ app.jobTitle }}</h2>
+        <p class="company-name">{{ app.companyName }}</p>
+      </div>
+
+      <span
+        class="status-badge"
+        [ngClass]="{
+          'status-pending': app.status === 'Pending',
+          'status-accepted': app.status === 'Accepted',
+          'status-rejected': app.status === 'Rejected'
+        }"
+      >
+        {{ app.status }}
+      </span>
+    </div>
+
+    <div class="application-details">
+      <p><strong>Applicant Name:</strong> {{ app.fullName }}</p>
+      <p><strong>Email:</strong> {{ app.email }}</p>
+      <p><strong>Phone:</strong> {{ app.phone }}</p>
+      <p><strong>Application Date:</strong> {{ app.appliedDate }}</p>
+      <p><strong>Qualification:</strong> {{ app.qualification }} ({{ app.collegeName }})</p>
+      <p><strong>Skills:</strong> {{ app.skills }}</p>
+      <p>
+        <strong>Resume:</strong>
+        <a [href]="app.resumeUrl" target="_blank" rel="noopener noreferrer">
+          View Resume
+        </a>
+      </p>
+    </div>
+
+    <div class="application-actions">
+      <a [routerLink]="['/jobs', app.jobId]" class="btn btn-secondary">View Job</a>
+      <button
+        type="button"
+        class="btn btn-danger"
+        (click)="deleteApplication(app.id)"
+      >
+        Delete Application
+      </button>
+    </div>
+  </article>
+</div>
+
+<ng-template #noApplications>
+  <div class="card empty-state">
+    <p>You have not submitted any job applications yet.</p>
+    <a routerLink="/jobs" class="btn btn-primary">Explore Jobs</a>
+  </div>
+</ng-template>

@@ -1,0 +1,103 @@
+.page-header {
+  margin-bottom: 16px;
+}
+
+.page-header h1 {
+  color: #1e3a8a;
+  margin-bottom: 4px;
+}
+
+.page-header p {
+  color: #475569;
+}
+
+.applications-list {
+  display: grid;
+  gap: 16px;
+}
+
+.application-card {
+  padding: 20px;
+}
+
+.application-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+}
+
+.application-header h2 {
+  font-size: 1.2rem;
+  color: #0f172a;
+  margin-bottom: 2px;
+}
+
+.company-name {
+  color: #2563eb;
+  font-weight: bold;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+.status-pending {
+  background-color: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fcd34d;
+}
+
+.status-accepted {
+  background-color: #dcfce7;
+  color: #166534;
+  border: 1px solid #86efac;
+}
+
+.status-rejected {
+  background-color: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fca5a5;
+}
+
+.application-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 6px 16px;
+  margin-bottom: 14px;
+  color: #334155;
+  font-size: 0.95rem;
+}
+
+.application-details a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.application-details a:hover {
+  text-decoration: underline;
+}
+
+.application-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 32px 16px;
+}
+
+.empty-state p {
+  color: #475569;
+  margin-bottom: 14px;
+}

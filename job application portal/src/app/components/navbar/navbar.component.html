@@ -1,0 +1,18 @@
+<header class="navbar">
+  <div class="container navbar-content">
+    <a routerLink="/" class="brand">Job Application Portal</a>
+
+    <nav class="nav-links" aria-label="Main Navigation">
+      <a
+        routerLink="/"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        Home
+      </a>
+      <a routerLink="/jobs" routerLinkActive="active">Jobs</a>
+      <a routerLink="/apply" routerLinkActive="active">Apply</a>
+      <a routerLink="/my-applications" routerLinkActive="active">My Applications</a>
+    </nav>
+  </div>
+</header>

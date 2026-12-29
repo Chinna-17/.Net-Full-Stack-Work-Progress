@@ -1,0 +1,66 @@
+<section class="page-header">
+  <h1>Available Jobs</h1>
+  <p>Browse open positions and search by job title.</p>
+</section>
+
+<div class="search-bar card">
+  <input
+    type="text"
+    [(ngModel)]="searchTerm"
+    placeholder="Search jobs by title (e.g. Angular, Python, Data)..."
+    aria-label="Search jobs by title"
+  />
+  <button
+    type="button"
+    class="btn btn-secondary"
+    *ngIf="searchTerm"
+    (click)="clearSearch()"
+  >
+    Clear
+  </button>
+</div>
+
+<p class="results-count" *ngIf="filteredJobs.length > 0">
+  Showing {{ filteredJobs.length }} job{{ filteredJobs.length === 1 ? '' : 's' }}.
+</p>
+
+<div class="jobs-grid" *ngIf="filteredJobs.length > 0; else noJobs">
+  <article class="card job-card" *ngFor="let job of filteredJobs">
+    <div class="job-header">
+      <div>
+        <h2>{{ job.title }}</h2>
+        <p class="company-name">{{ job.company }}</p>
+      </div>
+      <span
+        class="badge"
+        [ngClass]="job.type === 'Internship' ? 'badge-internship' : 'badge-fulltime'"
+      >
+        {{ job.type }}
+      </span>
+    </div>
+
+    <div class="job-meta">
+      <p><strong>Location:</strong> {{ job.location }}</p>
+      <p><strong>Salary:</strong> {{ job.salary }}</p>
+    </div>
+
+    <div class="skills-list">
+      <strong>Skills:</strong>
+      <span class="skill-tag" *ngFor="let skill of job.skills">{{ skill }}</span>
+    </div>
+
+    <div class="job-actions">
+      <a [routerLink]="['/jobs', job.id]" class="btn btn-secondary">View Details</a>
+      <a [routerLink]="['/apply', job.id]" class="btn btn-primary">Apply Now</a>
+    </div>
+  </article>
+</div>
+
+<ng-template #noJobs>
+  <div class="card empty-state">
+    <p>No jobs found matching "{{ searchTerm }}".</p>
+    <button type="button" class="btn btn-secondary" (click)="clearSearch()">
+      Show All Jobs
+    </button>
+  </div>
+</ng-template>

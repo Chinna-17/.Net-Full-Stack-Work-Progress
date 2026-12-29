@@ -1,0 +1,34 @@
+<section class="hero card">
+  <h1>Job Application Portal</h1>
+  <p class="welcome-text">
+    Welcome! Explore entry-level jobs and internships from top companies, review job details,
+    and submit your application in just a few minutes.
+  </p>
+
+  <div class="actions">
+    <a routerLink="/jobs" class="btn btn-primary">Explore Jobs</a>
+    <a routerLink="/my-applications" class="btn btn-secondary">View My Applications</a>
+  </div>
+</section>
+
+<section class="stats-grid">
+  <div class="card stat-card">
+    <h2>{{ totalJobs }}</h2>
+    <p>Total Available Jobs</p>
+  </div>
+
+  <div class="card stat-card">
+    <h2>{{ totalApplications }}</h2>
+    <p>Your Submitted Applications</p>
+  </div>
+</section>
+
+<section class="card info-section">
+  <h2>How It Works</h2>
+  <ol class="steps-list">
+    <li>Browse the available job listings and use search to find a role by title.</li>
+    <li>Open a job to read full company details, requirements, and responsibilities.</li>
+    <li>Click <strong>Apply Now</strong>, fill out the application form, and submit.</li>
+    <li>Track or remove your saved applications anytime on the <strong>My Applications</strong> page.</li>
+  </ol>
+</section>

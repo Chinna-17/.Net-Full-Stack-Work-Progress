@@ -1,0 +1,201 @@
+<section class="page-header">
+  <h1>Job Application Form</h1>
+  <p>Fill out your details below to apply for an open position.</p>
+</section>
+
+<div class="alert-success card" *ngIf="successMessage">
+  <p>{{ successMessage }}</p>
+  <a routerLink="/my-applications" class="btn btn-primary">Go to My Applications</a>
+</div>
+
+<form
+  #applicationForm="ngForm"
+  (ngSubmit)="onSubmit(applicationForm)"
+  class="card form-card"
+  novalidate
+>
+  <div class="form-group">
+    <label for="jobPosition">Job Position <span class="required">*</span></label>
+    <select
+      id="jobPosition"
+      name="selectedJobId"
+      [(ngModel)]="selectedJobId"
+      #jobPositionRef="ngModel"
+      required
+    >
+      <option value="">-- Select a Job Position --</option>
+      <option *ngFor="let job of jobs" [value]="job.id">
+        {{ job.title }} - {{ job.company }}
+      </option>
+    </select>
+    <p
+      class="error-text"
+      *ngIf="jobPositionRef.invalid && (jobPositionRef.touched || submitted)"
+    >
+      Please select a job position.
+    </p>
+  </div>
+
+  <div class="form-group">
+    <label for="fullName">Full Name <span class="required">*</span></label>
+    <input
+      id="fullName"
+      name="fullName"
+      type="text"
+      [(ngModel)]="fullName"
+      #fullNameRef="ngModel"
+      placeholder="Enter your full name"
+      required
+    />
+    <p
+      class="error-text"
+      *ngIf="fullNameRef.invalid && (fullNameRef.touched || submitted)"
+    >
+      Full name is required.
+    </p>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label for="email">Email Address <span class="required">*</span></label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        [(ngModel)]="email"
+        #emailRef="ngModel"
+        placeholder="example@email.com"
+        required
+        email
+      />
+      <p
+        class="error-text"
+        *ngIf="emailRef.errors?.['required'] && (emailRef.touched || submitted)"
+      >
+        Email address is required.
+      </p>
+      <p
+        class="error-text"
+        *ngIf="emailRef.errors?.['email'] && (emailRef.touched || submitted)"
+      >
+        Please enter a valid email address.
+      </p>
+    </div>
+
+    <div class="form-group">
+      <label for="phone">Phone Number <span class="required">*</span></label>
+      <input
+        id="phone"
+        name="phone"
+        type="tel"
+        [(ngModel)]="phone"
+        #phoneRef="ngModel"
+        placeholder="10-digit mobile number"
+        required
+        pattern="^[0-9]{10}$"
+      />
+      <p
+        class="error-text"
+        *ngIf="phoneRef.errors?.['required'] && (phoneRef.touched || submitted)"
+      >
+        Phone number is required.
+      </p>
+      <p
+        class="error-text"
+        *ngIf="phoneRef.errors?.['pattern'] && (phoneRef.touched || submitted)"
+      >
+        Please enter a valid 10-digit phone number.
+      </p>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label for="qualification">Qualification <span class="required">*</span></label>
+      <input
+        id="qualification"
+        name="qualification"
+        type="text"
+        [(ngModel)]="qualification"
+        #qualificationRef="ngModel"
+        placeholder="e.g. B.Tech CSE, B.Sc IT, MCA"
+        required
+      />
+      <p
+        class="error-text"
+        *ngIf="qualificationRef.invalid && (qualificationRef.touched || submitted)"
+      >
+        Qualification is required.
+      </p>
+    </div>
+
+    <div class="form-group">
+      <label for="collegeName">College Name <span class="required">*</span></label>
+      <input
+        id="collegeName"
+        name="collegeName"
+        type="text"
+        [(ngModel)]="collegeName"
+        #collegeNameRef="ngModel"
+        placeholder="Enter your college name"
+        required
+      />
+      <p
+        class="error-text"
+        *ngIf="collegeNameRef.invalid && (collegeNameRef.touched || submitted)"
+      >
+        College name is required.
+      </p>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="skills">Skills <span class="required">*</span></label>
+    <input
+      id="skills"
+      name="skills"
+      type="text"
+      [(ngModel)]="skills"
+      #skillsRef="ngModel"
+      placeholder="e.g. Angular, TypeScript, HTML, CSS, SQL"
+      required
+    />
+    <p
+      class="error-text"
+      *ngIf="skillsRef.invalid && (skillsRef.touched || submitted)"
+    >
+      Please list your skills.
+    </p>
+  </div>
+
+  <div class="form-group">
+    <label for="resumeUrl">Resume URL <span class="required">*</span></label>
+    <input
+      id="resumeUrl"
+      name="resumeUrl"
+      type="url"
+      [(ngModel)]="resumeUrl"
+      #resumeUrlRef="ngModel"
+      placeholder="https://example.com/my-resume.pdf"
+      required
+      pattern="https?://.+"
+    />
+    <p
+      class="error-text"
+      *ngIf="resumeUrlRef.errors?.['required'] && (resumeUrlRef.touched || submitted)"
+    >
+      Resume URL is required.
+    </p>
+    <p
+      class="error-text"
+      *ngIf="resumeUrlRef.errors?.['pattern'] && (resumeUrlRef.touched || submitted)"
+    >
+      Please enter a valid URL starting with http:// or https://.
+    </p>
+  </div>
+
+  <div class="form-actions">
+    <button type="submit" class="btn btn-primary">Submit Application</button>
+    <a routerLink="/jobs" class="btn btn-secondary">Cancel</a>
+  </div>
+</form>
