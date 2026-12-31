@@ -1,0 +1,107 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Track Courier</h1>
+    <p class="page-subtitle">Enter a Courier ID to fetch live shipment details via HTTP GET /couriers/:id.</p>
+  </div>
+</div>
+
+<!-- Search Form -->
+<form [formGroup]="searchForm" (ngSubmit)="onTrack()" class="card track-search-card" novalidate>
+  <label for="track-id" class="track-label">Courier ID</label>
+  <div class="track-input-row">
+    <input
+      id="track-id"
+      type="text"
+      class="form-control mono"
+      formControlName="courierId"
+      placeholder="e.g., CR1001, CR1002, CR1003"
+    />
+    <button type="submit" class="btn btn-primary" [disabled]="loading()">
+      {{ loading() ? 'Searching...' : 'Track Shipment' }}
+    </button>
+  </div>
+  @if (searchForm.controls.courierId.invalid && searchForm.controls.courierId.touched) {
+    <span class="error-text">Please enter a valid Courier ID.</span>
+  }
+  <p class="track-hint">Try sample IDs: <strong>CR1001</strong>, <strong>CR1002</strong>, <strong>CR1003</strong>, <strong>CR1004</strong></p>
+</form>
+
+@if (errorMessage()) {
+  <div class="alert alert-error" role="alert">{{ errorMessage() }}</div>
+}
+
+@if (loading()) {
+  <div class="loading-box">Fetching shipment details from API...</div>
+} @else if (courier(); as c) {
+  <section class="card result-card">
+    <div class="result-header">
+      <div>
+        <div class="result-id mono">{{ c.id }}</div>
+        <p class="result-sub">{{ c.courierType }} &middot; {{ c.courierWeight }} kg</p>
+      </div>
+      <div class="result-actions">
+        <span [class]="getStatusClass(c.deliveryStatus)">{{ c.deliveryStatus }}</span>
+        <a [routerLink]="['/edit-courier', c.id]" class="btn btn-secondary btn-sm">Update Status</a>
+      </div>
+    </div>
+
+    <!-- Status Progress Bar -->
+    @if (c.deliveryStatus === 'Cancelled') {
+      <div class="alert alert-error">
+        This shipment has been marked as <strong>Cancelled</strong>.
+      </div>
+    } @else {
+      <div class="progress-steps" aria-label="Delivery progress">
+        @for (step of trackingSteps; track step; let i = $index) {
+          <div
+            class="step"
+            [class.completed]="isStepCompleted(step, c.deliveryStatus)"
+            [class.active]="isStepActive(step, c.deliveryStatus)"
+          >
+            <div class="step-dot">{{ i + 1 }}</div>
+            <div class="step-label">{{ step }}</div>
+          </div>
+        }
+      </div>
+    }
+
+    <!-- Shipment Dates -->
+    <div class="dates-grid">
+      <div class="info-box">
+        <div class="info-label">Booking Date</div>
+        <div class="info-value">{{ c.bookingDate }}</div>
+      </div>
+      <div class="info-box">
+        <div class="info-label">Expected Delivery Date</div>
+        <div class="info-value">{{ c.expectedDeliveryDate }}</div>
+      </div>
+      <div class="info-box">
+        <div class="info-label">Contact Number</div>
+        <div class="info-value">{{ c.contactNumber }}</div>
+      </div>
+      <div class="info-box">
+        <div class="info-label">Current Status</div>
+        <div class="info-value">{{ c.deliveryStatus }}</div>
+      </div>
+    </div>
+
+    <!-- Sender and Receiver Details -->
+    <div class="parties-grid">
+      <div class="party-card">
+        <h3>Sender Information</h3>
+        <p class="party-name">{{ c.senderName }}</p>
+        <p class="party-address">{{ c.senderAddress }}</p>
+      </div>
+
+      <div class="party-card">
+        <h3>Receiver Information</h3>
+        <p class="party-name">{{ c.receiverName }}</p>
+        <p class="party-address">{{ c.receiverAddress }}</p>
+      </div>
+    </div>
+  </section>
+} @else if (!hasSearched()) {
+  <div class="alert alert-info">
+    Enter a Courier ID above and click <strong>Track Shipment</strong> to retrieve the latest status.
+  </div>
+}

@@ -1,0 +1,106 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Dashboard</h1>
+    <p class="page-subtitle">Overview of courier bookings and live delivery statuses from the REST API.</p>
+  </div>
+  <div class="header-actions">
+    <button type="button" class="btn btn-secondary" (click)="loadDashboardData()" [disabled]="loading()">
+      Refresh
+    </button>
+    <a routerLink="/add-courier" class="btn btn-primary">+ Add Courier</a>
+  </div>
+</div>
+
+@if (errorMessage()) {
+  <div class="alert alert-error" role="alert">
+    {{ errorMessage() }}
+  </div>
+}
+
+@if (loading()) {
+  <div class="loading-box">Loading dashboard summary from API...</div>
+} @else {
+  <!-- Summary KPI Cards -->
+  <section class="stats-grid">
+    <div class="stat-card total">
+      <div class="stat-label">Total Bookings</div>
+      <div class="stat-value">{{ totalBookings() }}</div>
+      <div class="stat-note">All courier records</div>
+    </div>
+
+    <div class="stat-card pending">
+      <div class="stat-label">Pending Deliveries</div>
+      <div class="stat-value">{{ pendingDeliveries() }}</div>
+      <div class="stat-note">Booked, Picked Up, In Transit &amp; Out</div>
+    </div>
+
+    <div class="stat-card transit">
+      <div class="stat-label">In Transit</div>
+      <div class="stat-value">{{ inTransitCouriers() }}</div>
+      <div class="stat-note">Currently moving between hubs</div>
+    </div>
+
+    <div class="stat-card delivered">
+      <div class="stat-label">Delivered</div>
+      <div class="stat-value">{{ deliveredCouriers() }}</div>
+      <div class="stat-note">Successfully completed</div>
+    </div>
+  </section>
+
+  <!-- Recent Couriers Table -->
+  <section class="card">
+    <div class="card-header-row">
+      <h2 class="card-title">Recent Courier Bookings</h2>
+      <a routerLink="/couriers" class="btn btn-secondary btn-sm">View All Couriers</a>
+    </div>
+
+    @if (recentCouriers().length === 0) {
+      <div class="empty-state">
+        <p>No courier records found in the database.</p>
+        <a routerLink="/add-courier" class="btn btn-primary btn-sm">Add First Courier</a>
+      </div>
+    } @else {
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Courier ID</th>
+              <th>Sender</th>
+              <th>Receiver</th>
+              <th>Type</th>
+              <th>Booking Date</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (courier of recentCouriers(); track courier.id) {
+              <tr>
+                <td class="mono">{{ courier.id }}</td>
+                <td>{{ courier.senderName }}</td>
+                <td>{{ courier.receiverName }}</td>
+                <td>{{ courier.courierType }}</td>
+                <td>{{ courier.bookingDate }}</td>
+                <td>
+                  <span [class]="getStatusClass(courier.deliveryStatus)">
+                    {{ courier.deliveryStatus }}
+                  </span>
+                </td>
+                <td>
+                  <div class="actions-cell">
+                    <a [routerLink]="['/track', courier.id]" class="btn btn-secondary btn-sm">
+                      Track
+                    </a>
+                    <a [routerLink]="['/edit-courier', courier.id]" class="btn btn-secondary btn-sm">
+                      Edit
+                    </a>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </section>
+}

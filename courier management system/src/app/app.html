@@ -1,0 +1,37 @@
+<div class="app-shell">
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">SC</div>
+      <div>
+        <div class="brand-name">{{ appName }}</div>
+        <div class="brand-tagline">Courier Management</div>
+      </div>
+    </div>
+
+    <nav class="nav-menu" aria-label="Main navigation">
+      <a routerLink="/dashboard" routerLinkActive="active" class="nav-link">
+        Dashboard
+      </a>
+      <a routerLink="/couriers" routerLinkActive="active" class="nav-link">
+        All Couriers
+      </a>
+      <a routerLink="/add-courier" routerLinkActive="active" class="nav-link">
+        Add Courier
+      </a>
+      <a routerLink="/track" routerLinkActive="active" class="nav-link">
+        Track Courier
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="api-badge">API: localhost:3000</div>
+      <div class="footer-note">Angular HttpClient + JSON Server</div>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <main class="main-content">
+    <router-outlet />
+  </main>
+</div>

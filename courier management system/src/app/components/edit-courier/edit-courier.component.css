@@ -1,0 +1,6 @@
+.inline-link {
+  margin-left: 0.5rem;
+  font-weight: 600;
+  text-decoration: underline;
+  color: inherit;
+}

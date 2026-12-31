@@ -1,0 +1,108 @@
+{
+  "couriers": [
+    {
+      "id": "CR1001",
+      "senderName": "Aarav Sharma",
+      "receiverName": "Priya Verma",
+      "senderAddress": "14 MG Road, Bengaluru, Karnataka 560001",
+      "receiverAddress": "88 Park Street, Kolkata, West Bengal 700016",
+      "contactNumber": "9876543210",
+      "courierType": "Express",
+      "courierWeight": 2.5,
+      "bookingDate": "2026-12-20",
+      "expectedDeliveryDate": "2026-12-24",
+      "deliveryStatus": "Delivered"
+    },
+    {
+      "id": "CR1002",
+      "senderName": "Rohan Patel",
+      "receiverName": "Ananya Iyer",
+      "senderAddress": "22 CG Road, Ahmedabad, Gujarat 380009",
+      "receiverAddress": "105 Anna Salai, Chennai, Tamil Nadu 600002",
+      "contactNumber": "9820112233",
+      "courierType": "Standard",
+      "courierWeight": 4.2,
+      "bookingDate": "2026-12-27",
+      "expectedDeliveryDate": "2027-01-02",
+      "deliveryStatus": "In Transit"
+    },
+    {
+      "id": "CR1003",
+      "senderName": "Sneha Nair",
+      "receiverName": "Vikram Reddy",
+      "senderAddress": "9 Marine Drive, Kochi, Kerala 682031",
+      "receiverAddress": "41 Banjara Hills, Hyderabad, Telangana 500034",
+      "contactNumber": "9900445566",
+      "courierType": "Fragile",
+      "courierWeight": 1.8,
+      "bookingDate": "2026-12-28",
+      "expectedDeliveryDate": "2027-01-01",
+      "deliveryStatus": "Out for Delivery"
+    },
+    {
+      "id": "CR1004",
+      "senderName": "Karan Malhotra",
+      "receiverName": "Meera Joshi",
+      "senderAddress": "7 Connaught Place, New Delhi 110001",
+      "receiverAddress": "19 FC Road, Pune, Maharashtra 411004",
+      "contactNumber": "9811223344",
+      "courierType": "Document",
+      "courierWeight": 0.4,
+      "bookingDate": "2026-12-30",
+      "expectedDeliveryDate": "2027-01-03",
+      "deliveryStatus": "Booked"
+    },
+    {
+      "id": "CR1005",
+      "senderName": "Neha Kulkarni",
+      "receiverName": "Siddharth Rao",
+      "senderAddress": "55 Bandra West, Mumbai, Maharashtra 400050",
+      "receiverAddress": "12 MI Road, Jaipur, Rajasthan 302001",
+      "contactNumber": "9765432109",
+      "courierType": "Overnight",
+      "courierWeight": 3.0,
+      "bookingDate": "2026-12-29",
+      "expectedDeliveryDate": "2026-12-31",
+      "deliveryStatus": "Picked Up"
+    },
+    {
+      "id": "CR1006",
+      "senderName": "Divya Menon",
+      "receiverName": "Arjun Das",
+      "senderAddress": "31 Indiranagar, Bengaluru, Karnataka 560038",
+      "receiverAddress": "64 Sector 18, Noida, Uttar Pradesh 201301",
+      "contactNumber": "9845098450",
+      "courierType": "Heavy Parcel",
+      "courierWeight": 12.5,
+      "bookingDate": "2026-12-18",
+      "expectedDeliveryDate": "2026-12-25",
+      "deliveryStatus": "Delivered"
+    },
+    {
+      "id": "CR1007",
+      "senderName": "Manish Gupta",
+      "receiverName": "Pooja Kapoor",
+      "senderAddress": "4 Hazratganj, Lucknow, Uttar Pradesh 226001",
+      "receiverAddress": "28 Sector 17, Chandigarh 160017",
+      "contactNumber": "9415012345",
+      "courierType": "Standard",
+      "courierWeight": 5.1,
+      "bookingDate": "2026-12-22",
+      "expectedDeliveryDate": "2026-12-28",
+      "deliveryStatus": "Cancelled"
+    },
+    {
+      "id": "CR1008",
+      "senderName": "Tanvi Deshmukh",
+      "receiverName": "Rahul Sen",
+      "senderAddress": "73 Koregaon Park, Pune, Maharashtra 411001",
+      "receiverAddress": "15 Salt Lake, Kolkata, West Bengal 700091",
+      "contactNumber": "9890123456",
+      "courierType": "Express",
+      "courierWeight": 2.0,
+      "bookingDate": "2026-12-28",
+      "expectedDeliveryDate": "2027-01-01",
+      "deliveryStatus": "In Transit"
+    }
+  ]
+}

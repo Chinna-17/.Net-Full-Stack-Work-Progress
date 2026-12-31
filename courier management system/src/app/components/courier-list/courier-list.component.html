@@ -1,0 +1,120 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-title">All Couriers</h1>
+    <p class="page-subtitle">View, search, filter, edit, track, or delete courier records.</p>
+  </div>
+  <div class="header-actions">
+    <button type="button" class="btn btn-secondary" (click)="loadCouriers()" [disabled]="loading()">
+      Refresh
+    </button>
+    <a routerLink="/add-courier" class="btn btn-primary">+ Add Courier</a>
+  </div>
+</div>
+
+@if (successMessage()) {
+  <div class="alert alert-success" role="status">{{ successMessage() }}</div>
+}
+
+@if (errorMessage()) {
+  <div class="alert alert-error" role="alert">{{ errorMessage() }}</div>
+}
+
+<!-- Search and Status Filter Bar -->
+<div class="card filter-bar">
+  <div class="filter-group search-group">
+    <label for="courier-search">Search</label>
+    <input
+      id="courier-search"
+      type="text"
+      class="form-control"
+      placeholder="Search by Courier ID, sender, receiver, or phone..."
+      [ngModel]="searchTerm()"
+      (ngModelChange)="searchTerm.set($event)"
+    />
+  </div>
+
+  <div class="filter-group">
+    <label for="status-filter">Delivery Status</label>
+    <select
+      id="status-filter"
+      class="form-control"
+      [ngModel]="statusFilter()"
+      (ngModelChange)="statusFilter.set($event)"
+    >
+      <option value="All">All Statuses</option>
+      @for (status of statuses; track status) {
+        <option [value]="status">{{ status }}</option>
+      }
+    </select>
+  </div>
+</div>
+
+@if (loading()) {
+  <div class="loading-box">Fetching courier records from API...</div>
+} @else {
+  <div class="card">
+    @if (filteredCouriers().length === 0) {
+      <div class="empty-state">
+        <p>No courier records match your current search or filter.</p>
+        <a routerLink="/add-courier" class="btn btn-primary btn-sm">+ Add New Courier</a>
+      </div>
+    } @else {
+      <div class="table-meta">
+        Showing {{ filteredCouriers().length }} of {{ couriers().length }} records
+      </div>
+
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Courier ID</th>
+              <th>Sender</th>
+              <th>Receiver</th>
+              <th>Contact</th>
+              <th>Type</th>
+              <th>Weight (kg)</th>
+              <th>Booking Date</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (courier of filteredCouriers(); track courier.id) {
+              <tr>
+                <td class="mono">{{ courier.id }}</td>
+                <td>{{ courier.senderName }}</td>
+                <td>{{ courier.receiverName }}</td>
+                <td>{{ courier.contactNumber }}</td>
+                <td>{{ courier.courierType }}</td>
+                <td>{{ courier.courierWeight }}</td>
+                <td>{{ courier.bookingDate }}</td>
+                <td>
+                  <span [class]="getStatusClass(courier.deliveryStatus)">
+                    {{ courier.deliveryStatus }}
+                  </span>
+                </td>
+                <td>
+                  <div class="actions-cell">
+                    <a [routerLink]="['/track', courier.id]" class="btn btn-secondary btn-sm">
+                      Track
+                    </a>
+                    <a [routerLink]="['/edit-courier', courier.id]" class="btn btn-secondary btn-sm">
+                      Edit
+                    </a>
+                    <button
+                      type="button"
+                      class="btn btn-danger btn-sm"
+                      (click)="deleteCourier(courier)"
+                    >
+                      Delete
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+}
